@@ -103,6 +103,8 @@ Configuration and documentation for running Open Code CLI with local Ollama mode
 
 Contributions welcome — new model configs, Modelfiles, example workflows, or doc improvements. Open an issue or PR.
 
+Want this local-model setup running for your agency, tuned to your stack and repos? [Imagewize does it at a fixed price](https://imagewize.com/ai-agent-setup-wordpress-agencies/).
+
 ## License
 
 MIT
