@@ -58,6 +58,23 @@
 
 ---
 
+## Tokens per Second (Mac Mini M4 Pro 24GB, measured 2026-12-17)
+
+Same prompts for every row: **short** = 400-token generation from a ~30-token prompt; **18k** = ~18k-token prompt, 300-token generation. Default GPU limit (no `iogpu.wired_limit_mb` change). Ollama figures from `eval_duration`; llama.cpp figures from the server's `timings`.
+
+| Model | Runtime | Config | Gen tok/s short | Gen tok/s 18k | Prompt tok/s 18k |
+|---|---|---|---|---|---|
+| `qwen3-coder:30b-32k` | Ollama | 21 GB, 19% CPU / 81% GPU | 16.9-18.5 | 14.6 | 72.5 |
+| Qwen4 35B-A3B (`UD-IQ2_XXS`) | llama.cpp, [companion repo](https://github.com/imagewize/llama-cpp-opencode-setup) | no MTP, 11.8 GiB GPU | 44.2-47.9 | 42.3-44.4 | 463-485 |
+| Qwen4 35B-A3B (`UD-IQ2_XXS`) | llama.cpp | **MTP** (`draft-mtp`, n-max 2) | **60.5** | **51.4** | 422 |
+| Qwen4 35B-A3B (`UD-IQ2_XXS`) | llama.cpp | simulated 16 GB (8 GB RAM wired + ~11 GB GPU cap) | 22.5 | 27.6 | 196 |
+
+Previously recorded, **not re-measured today**: `qwen3.5:27b-mlx` ~9.9 tok/s, `qwen3.6:27b-mlx` ~9.3 tok/s (needs raised GPU limit), `mistral-small3.2:24b-32k` has no recorded tok/s.
+
+**About the "~34.5 tok/s" for `qwen3-coder` elsewhere in these docs:** it was measured on 2026-06-28 with the *base* `qwen3-coder:30b` (default 4k context, fits the GPU ceiling, no CPU spill) and later reused for the `:30b-32k` variant. Measured today, the 32k variant at the default ceiling runs at ~17 tok/s (about half) because 19% of it sits on CPU. With `iogpu.wired_limit_mb=21504` it should be faster; not re-measured.
+
+End-to-end Open Code comparison (three test-graded tasks, 2026-12-17): both pass 3/3; Qwen4 + MTP took 192 s total vs 1,207 s for `qwen3-coder:30b-32k`. Details, fixtures and gotchas in the companion repo's [`compare/`](https://github.com/imagewize/llama-cpp-opencode-setup/blob/main/compare/README.md).
+
 ## Performance Benchmarks (M1 16GB)
 
 | Model | Context | Tool Call | Time (warm) |

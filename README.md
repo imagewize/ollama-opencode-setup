@@ -101,7 +101,7 @@ Configuration and documentation for running Open Code CLI with local Ollama mode
 
 ## Related
 
-- [llama-cpp-opencode-setup](https://github.com/imagewize/llama-cpp-opencode-setup) (local: `~/code/llama-cpp-opencode-setup`): the llama.cpp companion repo, for models Ollama can't serve. First entry: Qwen4 35B-A3B (Unsloth dynamic 2-bit GGUF; Ollama refuses sharded GGUFs and its own Qwen4 tags are 36-37 GB). Result (2026-12-17, M4 24GB): runs at ~45-48 tok/s (~60 with MTP) with tool use confirmed in Open Code; a simulated 16 GB setup dropped to ~23-28 tok/s.
+- [llama-cpp-opencode-setup](https://github.com/imagewize/llama-cpp-opencode-setup) (local: `~/code/llama-cpp-opencode-setup`): the llama.cpp companion repo, for models Ollama can't serve. First entry: Qwen4 35B-A3B (Unsloth dynamic 2-bit GGUF; Ollama refuses sharded GGUFs and its own Qwen4 tags are 36-37 GB). Result (2026-12-17, M4 24GB): runs at ~45-48 tok/s (~60 with MTP) with tool use confirmed in Open Code; a simulated 16 GB setup dropped to ~23-28 tok/s. On three test-graded Open Code tasks it matched `qwen3-coder:30b-32k` (3/3 each) in 192 s vs 1,207 s. Tok/s table: [docs/MODEL-SELECTION.md](docs/MODEL-SELECTION.md#tokens-per-second-mac-mini-m4-pro-24gb-measured-2026-12-17).
 
 ---
 
