@@ -101,7 +101,7 @@ Configuration and documentation for running Open Code CLI with local Ollama mode
 
 ## Related
 
-- [llama-cpp-opencode-setup](https://github.com/imagewize/llama-cpp-opencode-setup) (local: `~/code/llama-cpp-opencode-setup`): the llama.cpp companion repo, for models Ollama can't serve. First entry: Qwen4 35B-A3B (Unsloth dynamic 2-bit GGUF; Ollama refuses sharded GGUFs and its own Qwen4 tags are 36-37 GB). Test results pending.
+- [llama-cpp-opencode-setup](https://github.com/imagewize/llama-cpp-opencode-setup) (local: `~/code/llama-cpp-opencode-setup`): the llama.cpp companion repo, for models Ollama can't serve. First entry: Qwen4 35B-A3B (Unsloth dynamic 2-bit GGUF; Ollama refuses sharded GGUFs and its own Qwen4 tags are 36-37 GB). Result (2026-12-17, M4 24GB): runs at ~47 tok/s with tool use confirmed in Open Code.
 
 ---
 
