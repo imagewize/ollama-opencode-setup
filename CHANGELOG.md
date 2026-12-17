@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- `README.md`, `CLAUDE.md`: link to the new companion repo `llama-cpp-opencode-setup` (llama.cpp + Open Code) for Qwen4 35B-A3B, which Ollama can't serve on 24 GB (36-37 GB official tags; sharded Unsloth GGUF pull rejected, Ollama 0.40.23, 2026-12-17). Result: runs on M4 24GB at ~47 tok/s generation, tool use confirmed in Open Code (see companion repo)
+- `README.md`, `CLAUDE.md`: link to the new companion repo `llama-cpp-opencode-setup` (llama.cpp + Open Code) for Qwen4 35B-A3B, which Ollama can't serve on 24 GB (36-37 GB official tags; sharded Unsloth GGUF pull rejected, Ollama 0.40.23, 2026-12-17). Result: runs on M4 24GB at ~45-48 tok/s generation (~60 with MTP), tool use confirmed in Open Code; simulated 16 GB ~23-28 tok/s (see companion repo)
 
 ---
 

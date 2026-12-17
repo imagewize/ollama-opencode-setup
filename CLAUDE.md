@@ -91,7 +91,7 @@ The Mac Mini M4 24GB runs 19–20GB models entirely on GPU via Ollama — no sep
 
 ## Companion Repository
 
-[`~/code/llama-cpp-opencode-setup`](../llama-cpp-opencode-setup) covers llama.cpp (`llama-server`) with Open Code, for models Ollama can't run. Qwen4 35B-A3B lives there: the Ollama tags (`qwen4:35b-a3b*`) are 36-37 GB and don't fit 24 GB, and `ollama pull hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS` fails because Ollama doesn't support sharded GGUFs (tested 2026-12-17, Ollama 0.40.23). Result there (2026-12-17, M4 24GB, Unsloth `UD-IQ2_XXS`, llama.cpp build 13368): loads in ~20 s, ~47 tok/s generation, tool use confirmed in Open Code; memory only partly measured. Don't add Qwen4 to `opencode.json` here. Mention companion-repo changes in this repo's README when they matter.
+[`~/code/llama-cpp-opencode-setup`](../llama-cpp-opencode-setup) covers llama.cpp (`llama-server`) with Open Code, for models Ollama can't run. Qwen4 35B-A3B lives there: the Ollama tags (`qwen4:35b-a3b*`) are 36-37 GB and don't fit 24 GB, and `ollama pull hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS` fails because Ollama doesn't support sharded GGUFs (tested 2026-12-17, Ollama 0.40.23). Result there (2026-12-17, M4 24GB, Unsloth `UD-IQ2_XXS`, llama.cpp build 13368): loads in ~20 s, ~45-48 tok/s generation (~60 with MTP), 11.8 GiB on GPU plus an 11 GB memory-mapped Engram table, tool use confirmed in Open Code; simulated 16 GB ~23-28 tok/s. Don't add Qwen4 to `opencode.json` here. Mention companion-repo changes in this repo's README when they matter.
 
 ## Documentation Structure
 
