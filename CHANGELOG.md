@@ -7,6 +7,8 @@ All notable changes to this project will be documented in this file.
 ### Added
 - `docs/MODEL-SELECTION.md`: new "Tokens per Second" table (M4 24GB, 2026-12-17): `qwen3-coder:30b-32k` on Ollama measured at 16.9-18.5 tok/s short / 14.6 at 18k context / 72.5 tok/s prompt processing (19% CPU spill at the default GPU limit) vs Qwen4 35B-A3B on llama.cpp at 44-48 (60.5 with MTP) / 42-51 / 420-485
 - Note that the repo's "~34.5 tok/s" for `qwen3-coder` came from the base 4k-context model (2026-06-28), not the 32k variant; other docs still quote it and were not changed
+- Published cloud model speeds (Artificial Analysis, 2026-12-17: Sonnet 5.5 146, GPT-6.3 Astra 60, DeepSeek V4.1 Flash 233 tok/s, etc.) and Intelligence Index, with methodology caveats
+- Incomplete Mistral-small3.2 run in Open Code: failed the bug-fix and refactor tasks by never calling edit tools (malformed subagent `task` calls); recorded as a caution, not a verdict
 - Task comparison against Qwen4 (3 test-graded Open Code tasks, both 3/3, 192 s vs 1,207 s) lives in the companion repo's `compare/`
 - `README.md`, `CLAUDE.md`: link to the new companion repo `llama-cpp-opencode-setup` (llama.cpp + Open Code) for Qwen4 35B-A3B, which Ollama can't serve on 24 GB (36-37 GB official tags; sharded Unsloth GGUF pull rejected, Ollama 0.40.23, 2026-12-17). Result: runs on M4 24GB at ~45-48 tok/s generation (~60 with MTP), tool use confirmed in Open Code; simulated 16 GB ~23-28 tok/s (see companion repo)
 

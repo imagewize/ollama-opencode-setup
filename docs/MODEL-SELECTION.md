@@ -69,6 +69,25 @@ Same prompts for every row: **short** = 400-token generation from a ~30-token pr
 | Qwen4 35B-A3B (`UD-IQ2_XXS`) | llama.cpp | **MTP** (`draft-mtp`, n-max 2) | **60.5** | **51.4** | 422 |
 | Qwen4 35B-A3B (`UD-IQ2_XXS`) | llama.cpp | simulated 16 GB (8 GB RAM wired + ~11 GB GPU cap) | 22.5 | 27.6 | 196 |
 
+### Versus cloud models (published figures, not measured here)
+
+From each model's page on [Artificial Analysis](https://artificialanalysis.ai/models/claude-sonnet-5-5), fetched 2026-12-17 ("Output speed", 5-day average; Intelligence Index is AA's quality score):
+
+| Model | Output tok/s | Intelligence Index |
+|---|---|---|
+| Claude Haiku 5.5 | 255 | 37 |
+| DeepSeek V4.1 Flash | 233 | 41 |
+| Claude Sonnet 5.5 | 146 | 55 |
+| Claude Opus 5.5 | 113 | 59 |
+| Qwen4 35B A3B (cloud-hosted, full precision) | 108 | 25 |
+| DeepSeek V4 Pro 0813 | 91 | 23 |
+| GPT-6.2 Sol | 67 | 57 |
+| GPT-6.3 Astra | 60 | 64 |
+
+Not like-for-like: AA divides output tokens (including reasoning) by total request time **including time to first token**; the local rows above are decode-only tok/s from the runtime, which flatter local models. Blogs quote different values for the same model depending on effort setting. Local Qwen4 + MTP (60.5) is in GPT-6.x territory on speed but a 2-bit quant of a model that scores 25 on the index vs Sonnet 5.5's 55: speed is not the gap, quality is. Full notes in the companion repo's [docs/QWEN4-35B-A3B.md](https://github.com/imagewize/llama-cpp-opencode-setup/blob/main/docs/QWEN4-35B-A3B.md).
+
+**`mistral-small3.2:24b-32k` in Open Code (2026-12-17, incomplete run):** on the same bug-fix and refactor tasks it never edited a file. It kept calling Open Code's subagent `task` tool with malformed arguments and, on the bug-fix task, reported "all tests pass" with the files unchanged. Third task and tok/s not completed (run stopped under memory pressure: 20 GB, 22% CPU spill). Single run per task; tool use in simpler tests was previously recorded as confirmed. See the companion repo's [compare/README.md](https://github.com/imagewize/llama-cpp-opencode-setup/blob/main/compare/README.md).
+
 Previously recorded, **not re-measured today**: `qwen3.5:27b-mlx` ~9.9 tok/s, `qwen3.6:27b-mlx` ~9.3 tok/s (needs raised GPU limit), `mistral-small3.2:24b-32k` has no recorded tok/s.
 
 **About the "~34.5 tok/s" for `qwen3-coder` elsewhere in these docs:** it was measured on 2026-06-28 with the *base* `qwen3-coder:30b` (default 4k context, fits the GPU ceiling, no CPU spill) and later reused for the `:30b-32k` variant. Measured today, the 32k variant at the default ceiling runs at ~17 tok/s (about half) because 19% of it sits on CPU. With `iogpu.wired_limit_mb=21504` it should be faster; not re-measured.
