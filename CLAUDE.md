@@ -89,6 +89,10 @@ ollama serve
 
 The Mac Mini M4 24GB runs 19–20GB models entirely on GPU via Ollama — no separate MLX server needed. Ollama's built-in MLX engine handles Apple Silicon natively; models tagged `-mlx` use it automatically. See [docs/MLX-RUNTIME.md](docs/MLX-RUNTIME.md) for details.
 
+## Companion Repository
+
+[`~/code/llama-cpp-opencode-setup`](../llama-cpp-opencode-setup) covers llama.cpp (`llama-server`) with Open Code, for models Ollama can't run. Qwen4 35B-A3B lives there: the Ollama tags (`qwen4:35b-a3b*`) are 36-37 GB and don't fit 24 GB, and `ollama pull hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS` fails because Ollama doesn't support sharded GGUFs (tested 2026-12-17, Ollama 0.40.23). Don't add Qwen4 to `opencode.json` here. Mention companion-repo changes in this repo's README when they matter.
+
 ## Documentation Structure
 
 ### [docs/PROJECT-SETUP.md](docs/PROJECT-SETUP.md)

@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- `README.md`, `CLAUDE.md`: link to the new companion repo `llama-cpp-opencode-setup` (llama.cpp + Open Code) for Qwen4 35B-A3B, which Ollama can't serve on 24 GB (36-37 GB official tags; sharded Unsloth GGUF pull rejected, Ollama 0.40.23, 2026-12-17). Results pending there
+
 ---
 
 ## [1.7.0] — 2026-11-01
