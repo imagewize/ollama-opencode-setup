@@ -12,6 +12,9 @@ All notable changes to this project will be documented in this file.
 - Task comparison against Qwen4 (3 test-graded Open Code tasks, both 3/3, 192 s vs 1,207 s) lives in the companion repo's `compare/`
 - `README.md`, `CLAUDE.md`: link to the new companion repo `llama-cpp-opencode-setup` (llama.cpp + Open Code) for Qwen4 35B-A3B, which Ollama can't serve on 24 GB (36-37 GB official tags; sharded Unsloth GGUF pull rejected, Ollama 0.40.23, 2026-12-17). Result: runs on M4 24GB at ~45-48 tok/s generation (~60 with MTP), tool use confirmed in Open Code; simulated 16 GB ~23-28 tok/s (see companion repo)
 
+### Fixed
+- `README.md`: `qwen3.5:9b` was listed as read-only and `qwen3.5:latest` as tool-capable, but both tags are the same model. Now shown as mixed results, with the machine and date of each test
+
 ---
 
 ## [1.7.0] — 2026-11-01
