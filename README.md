@@ -63,9 +63,9 @@ Configuration and documentation for running Open Code CLI with local Ollama mode
 | `gemma4:12b` | 7.7 GB | 256k native (~4k in Open Code) | ✅ | Tool-capable sibling of `gemma4:e4b`; vision input |
 | `qwen3-vl:8b` | 6.2 GB | 256k native (~4k in Open Code) | ✅ | Vision + tool use — reads screenshots and UI |
 | `llama3.1:8b` | 4.9 GB | 128k native (~4k in Open Code) | ✅ | Reliable non-Qwen tool-caller |
-| `qwen3.5:latest` | 6.6 GB | 32k | ✅ | Tool use confirmed on Mac Mini M4 (2026-06-28, ~18s) |
 | `deepseek-coder-v2:16b` | 8.9 GB | 128k | ❌ | FIM/completion model, no tool calling |
-| `qwen3.5:9b` / `qwen3.5:4b` | 6.6 / ~2.5 GB | 32k | ❌ | Read-only — outputs bash instead of the write tool |
+| `qwen3.5:9b` (same model as `qwen3.5:latest`) | 6.6 GB | 32k | ⚠️ | Mixed results: failed on this Mac (2026-05-31, output bash instead of the write tool), passed on the Mac Mini M4 — see note below |
+| `qwen3.5:4b` | ~2.5 GB | 32k | ❌ | Output bash instead of the write tool (2026-05-31) |
 | `phi4:latest` | ~5 GB | 16k | ❌ | Read-only — no tool support |
 | `gemma4:e4b` | ~5.5 GB | 32k | ❌ | Read-only — no tool support |
 | `mistral-nemo:12b-instruct-2407-q4_K_M` | 7.5 GB | 8k | ❌ | Best quality for read-only review |
@@ -80,7 +80,9 @@ Configuration and documentation for running Open Code CLI with local Ollama mode
 | `qwen3-coder:30b-32k` | 21 GB | 32k | ✅* | Coding-optimized MoE, fastest (~34.5 tok/s warm) — but spills ~19% to CPU at the default ceiling; 98% GPU only with raised `iogpu.wired_limit_mb` (21504), tested 2026-06-30. Base `qwen3-coder:30b` runs at 4k in Open Code — build the 32k variant from `modelfiles/` |
 | `qwen3.6:27b-mlx` | 19 GB | 256k | ✅* | Dense 27B — OOM at the default GPU limit; loads after raising `iogpu.wired_limit_mb` to 21504 (~9.3 tok/s warm, tested 2026-06-28). Slower than the MoE — see [docs/MLX-RUNTIME.md](docs/MLX-RUNTIME.md#raising-the-memory-ceiling-for-dense-mlx-models) |
 | `qwen3.5:27b-mlx` | 20 GB | 256k | ✅ | Ollama built-in MLX engine, tool use confirmed (9.9 tok/s, tested 2026-06-28) |
-| `qwen3.5:latest` | 6.6 GB | 32k | ✅ | Tool use confirmed on M4 24GB (~18s, tested 2026-06-28) |
+| `qwen3.5:latest` (same model as `qwen3.5:9b`) | 6.6 GB | 32k | ✅ | Passed on M4 24GB (~18s, tested 2026-06-28), failed on the M1 16GB — see note below |
+
+> **Note on `qwen3.5`:** `qwen3.5:9b` and `qwen3.5:latest` are the same model in the Ollama library (identical manifest, checked 2026-12-29). It failed our file-writing test on the MacBook Pro M1 16GB (2026-05-31) and passed on the Mac Mini M4 24GB (2026-06-28). We don't know why: the machine, the date and possibly the Ollama version all differed. Run `./scripts/tool-call-test.sh qwen3.5:9b` on your own Mac before relying on it.
 
 ---
 
