@@ -2,6 +2,8 @@
 
 Configuration and documentation for running Open Code CLI with local Ollama models on Apple Silicon (M-series) Macs.
 
+> **Want help setting this up?** [Get it working on your own Mac and project](https://imagewize.com/local-ai-coding-setup/?utm_source=github&utm_medium=readme&utm_campaign=ollama-opencode-setup), together on a video call. Running a WordPress agency? See the [AI agent setup for agencies](https://imagewize.com/ai-agent-setup-wordpress-agencies/?utm_source=github&utm_medium=readme&utm_campaign=ollama-opencode-setup).
+
 ## Quick Start
 
 1. **Install prerequisites:** [Ollama](https://ollama.ai) and [Open Code CLI](https://opencode.ai)
@@ -108,8 +110,6 @@ Configuration and documentation for running Open Code CLI with local Ollama mode
 ## Contributing
 
 Contributions welcome — new model configs, Modelfiles, example workflows, or doc improvements. Open an issue or PR.
-
-Want this local-model setup running for your agency, tuned to your stack and repos? [Imagewize does it at a fixed price](https://imagewize.com/ai-agent-setup-wordpress-agencies/).
 
 ## License
 
