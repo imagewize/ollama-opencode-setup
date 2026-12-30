@@ -2,6 +2,8 @@
 
 > Mac-specific MLX engine details for Ollama on Apple Silicon (M4 24GB+).
 
+> **Want help setting this up?** [Get it working on your own Mac and project](https://imagewize.com/local-ai-coding-setup/?utm_source=github&utm_medium=docs&utm_campaign=ollama-opencode-setup&utm_content=mlx-runtime), together on a video call. Running a WordPress agency? See the [AI agent setup for agencies](https://imagewize.com/ai-agent-setup-wordpress-agencies/?utm_source=github&utm_medium=docs&utm_campaign=ollama-opencode-setup&utm_content=mlx-runtime).
+
 ## Overview
 
 Ollama includes a built-in **MLX engine** that handles Apple Silicon natively — no separate MLX server needed. Models tagged `-mlx` use this engine automatically, and GGUF models on Apple Silicon also benefit from Metal-backed acceleration.
